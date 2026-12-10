@@ -23,6 +23,7 @@ Python 3.11 is recommended; a GPU is recommended for training. The DeepLabV3+ an
 | `preprocessing/` | seismic attributes, positive/negative patch extraction, profile-level split |
 | `scripts/` | full-profile inference and evaluation |
 | `configs/` | final training configuration |
+| `examples/` | one-command synthetic demo of the full chain (data format → training → inference → evaluation) |
 | `tests/` | data-free checks (`python -B -m unittest discover -s tests -v`) |
 
 ## Data format
@@ -75,6 +76,16 @@ python scripts/evaluate_full_lines.py --reference-dir /path/to/references --pred
 ```
 
 Top/Base MAE and RMSE are computed on vertically matched traces (the predicted interval with the highest vertical IoU is used). Coverage is the percentage of reference AT traces with a vertically overlapping predicted interval; Connectivity is the longest consecutive run of matched traces divided by the number of matched traces (Supplementary Methods S4). One row per profile and run is written.
+
+## Synthetic example
+
+`examples/synthetic_demo.py` builds a synthetic profile (inputs and reference mask in separate directories), trains the selected network for a few steps, runs full-profile inference with the fixed settings above and writes the evaluation table. It shows the data format and the command chain without any seismic data or trained weights; the demo network is not the published model.
+
+```bash
+python examples/synthetic_demo.py --workdir demo_run --steps 60
+```
+
+About two minutes on a CPU. Outputs: `demo_run/input_lines/`, `demo_run/reference/`, `demo_run/predictions/` (NPZ and QC figures) and `demo_run/metrics.csv`.
 
 ## Notes
 

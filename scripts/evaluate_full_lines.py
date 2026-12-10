@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recompute the six complete-profile metrics reported in the manuscript."""
+"""Compute the complete-profile metrics (Top/Base MAE and RMSE, Coverage, Connectivity)."""
 
 from __future__ import annotations
 
